@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ТЖБ №2 · Геометрия · 7Ә</title>
+<style>
+  :root{
+    --ink:#1b1f2a; --muted:#5b6170; --line:#d7dae0; --bg:#f6f5f1; --card:#ffffff;
+    --accent:#1f3a63; --accent-soft:#e8edf5; --ok:#1f6b3a; --bad:#a32020; --warn:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px;margin-bottom:16px}
+  h1,h2,h3{font-family:"Times New Roman",Georgia,serif;font-weight:700;margin:0}
+  .hidden{display:none!important}
+
+  /* Start */
+  .doc-head{text-align:center;border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+  .doc-head .kind{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .doc-head h1{font-size:30px;color:var(--accent);margin:4px 0 2px}
+  .doc-head .topic{font-size:19px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin:0 0 18px}
+  .meta dt{color:var(--muted)} .meta dd{margin:0}
+  label.fl{display:block;font-size:15px;color:var(--muted);margin:14px 0 6px}
+  input.tx,select.tx{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #b9bec8;border-radius:4px;background:#fff;color:var(--ink)}
+  input.tx:focus,select.tx:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .seg{display:flex;gap:10px}
+  .seg button{flex:1;font:inherit;padding:10px;border:1px solid #b9bec8;background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn{display:inline-block;font:inherit;font-size:17px;padding:11px 22px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:disabled{background:#c5c9d2;border-color:#c5c9d2;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .row-end{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .rules{margin:0;padding-left:20px} .rules li{margin:6px 0}
+  .note{border-left:3px solid var(--warn);background:#fbf6ea;padding:10px 12px;font-size:16px;margin-top:14px}
+
+  /* Test bar */
+  .bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bar .in{max-width:760px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+  .bar .who{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .timer{font-family:"Courier New",monospace;font-size:20px;font-weight:700;color:var(--accent)}
+  .bar .timer.low{color:var(--bad)}
+  .bar .prog{color:var(--muted);white-space:nowrap}
+
+  /* Task */
+  .task{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;margin-bottom:14px}
+  .task-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .task-h h3{font-size:19px;color:var(--accent)}
+  .task-h .pts{font-size:14px;color:var(--muted)}
+  .task p{margin:6px 0}
+  .figbox{text-align:center;margin:10px 0}
+  svg.fig{width:100%;height:auto;display:inline-block}
+  svg.fig .lb{font:italic 17px "Times New Roman",serif;fill:#1b1f2a}
+  svg.fig .vl{font:15px "Times New Roman",serif;fill:#1b1f2a}
+  svg.fig .sb{font-size:11px}
+  .part{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .part:first-of-type{border-top:none}
+  .part .q b.pl{color:var(--accent);margin-right:4px}
+  .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+  .opt input{margin-top:5px;accent-color:var(--accent);width:17px;height:17px;flex:none}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  select.inl{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #b9bec8;border-radius:4px;background:#fff;max-width:100%;color:var(--ink)}
+  .numrow{margin-top:8px;max-width:280px}
+  .numrow input{width:100%;font:inherit;font-size:18px;padding:9px 12px;border:1px solid #b9bec8;border-radius:4px}
+  .numrow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .keys{display:flex;gap:8px;margin-top:6px}
+  .keys button{font-family:"Courier New",monospace;font-size:20px;font-weight:700;width:52px;height:40px;border:1px solid #9aa1ad;background:#f3f4f7;border-radius:4px;cursor:pointer;color:var(--ink);touch-action:manipulation}
+  .keys button:active{background:#e2e5ea}
+  .keys .hint{font-size:13px;color:var(--muted);align-self:center}
+  .proof{margin:6px 0 0;padding-left:22px} .proof li{margin:8px 0}
+  .finish{text-align:center;margin-top:20px}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(20,24,33,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal .box{background:#fff;max-width:440px;width:100%;border-radius:6px;padding:22px 20px;border-top:4px solid var(--accent)}
+  .modal .box.warn{border-top-color:var(--bad)}
+  .modal h2{font-size:21px;margin-bottom:8px}
+  .modal .box.warn h2{color:var(--bad)}
+
+  /* Result */
+  .score{font-size:46px;font-weight:700;color:var(--accent);text-align:center;margin:8px 0}
+  table.res{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+  table.res{table-layout:fixed}
+  table.res td,table.res th{border:1px solid var(--line);padding:5px 2px;text-align:center;font-size:14px}
+  table.res td:first-child,table.res th:first-child{width:44px}
+  table.res th{background:#f1f2f5;font-weight:normal;color:var(--muted)}
+  .status{text-align:center;font-size:15px;margin-top:12px}
+  .status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+  @media (max-width:480px){
+    body{font-size:16px} .card{padding:18px 14px} .task{padding:14px 12px 10px}
+    .doc-head h1{font-size:26px} .bar .who{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. Бастапқы терезе ============ -->
+<div id="scrStart" class="wrap">
+  <div class="card">
+    <div class="doc-head">
+      <div class="kind">Тоқсандық жиынтық бағалау</div>
+      <h1>ТЖБ №2</h1>
+      <div class="topic">Тақырып: «Үшбұрыштар»</div>
+    </div>
+    <dl class="meta">
+      <dt>Пән:</dt><dd>Геометрия</dd>
+      <dt>Сынып:</dt><dd>7</dd>
+      <dt>Тоқсан:</dt><dd>ІІ тоқсан</dd>
+      <dt>Уақыты:</dt><dd>40 минут</dd>
+      <dt>Ең жоғары балл:</dt><dd>20 балл</dd>
+      <dt>Мұғалім:</dt><dd>математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</dd>
+    </dl>
+
+    <label class="fl" for="inName">Тегі, аты</label>
+    <input id="inName" class="tx" type="text" autocomplete="off" placeholder="Введите ФИ">
+
+    <label class="fl" for="inClass">Сынып</label>
+    <select id="inClass" class="tx">
+      <option value="">— сыныпты таңдаңыз —</option>
+      <option value="7Ә">7Ә</option>
+    </select>
+
+    <label class="fl">Нұсқа</label>
+    <div class="seg" id="varSeg">
+      <button type="button" data-v="1">1-нұсқа</button>
+      <button type="button" data-v="2">2-нұсқа</button>
+    </div>
+
+    <div class="row-end" style="justify-content:flex-end">
+      <button id="btnNext" class="btn" disabled>Келесі</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. Нұсқаулық ============ -->
+<div id="scrRules" class="wrap hidden">
+  <div class="card">
+    <h2 style="color:var(--accent);margin-bottom:10px">Нұсқаулық</h2>
+    <p id="rulesWho" style="margin-top:0;color:var(--muted)"></p>
+    <ol class="rules">
+      <li>Тест 10 тапсырмадан тұрады, ең жоғары балл — <b>20</b>.</li>
+      <li>Орындау уақыты — <b>40 минут</b>. Уақыт біткенде тест автоматты түрде аяқталады және нәтиже жіберіледі.</li>
+      <li>Сан түрінде жауап беретін тапсырмаларда тек санды жазыңыз (өлшем бірлігін жазбаңыз). Өріс астындағы <b>«−»</b> және <b>«/»</b> батырмалары минус пен бөлшек сызығын қосады.</li>
+      <li>Барлық жауапты бергеннен кейін «Тестті аяқтау» батырмасын басыңыз.</li>
+    </ol>
+    <div class="note"><b>Назар аударыңыз!</b> Тест кезінде бетті (вкладканы) жиыстырсаңыз немесе басқа қосымшаға/бетке өтсеңіз, бағаңыз <b>1 балға төмендетіледі</b>. Жиыстыру саны мұғалімге жіберіледі.</div>
+    <div class="row-end">
+      <button id="btnBack" class="btn ghost">Артқа</button>
+      <button id="btnStart" class="btn">Тестті бастау</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. Тест ============ -->
+<div id="scrTest" class="hidden">
+  <div class="bar"><div class="in">
+    <span class="who" id="barWho"></span>
+    <span class="timer" id="timer">40:00</span>
+    <span class="prog" id="prog"></span>
+  </div></div>
+  <div class="wrap">
+    <div id="tasks"></div>
+    <div class="finish"><button id="btnFinish" class="btn">Тестті аяқтау</button></div>
+  </div>
+</div>
+
+<!-- ============ 4. Нәтиже ============ -->
+<div id="scrResult" class="wrap hidden">
+  <div class="card">
+    <div class="doc-head" style="margin-bottom:8px">
+      <div class="kind">ТЖБ №2 · Геометрия · 7-сынып</div>
+      <h1 style="font-size:24px">Тест аяқталды</h1>
+    </div>
+    <p id="resWho" style="text-align:center;margin:4px 0;color:var(--muted)"></p>
+    <div class="score" id="resScore"></div>
+    <p id="resPen" style="text-align:center;margin:0"></p>
+    <table class="res" id="resTable"></table>
+    <div class="status" id="sendStatus"></div>
+    <div class="row-end" style="justify-content:center">
+      <button id="btnResend" class="btn ghost hidden">Қайта жіберу</button>
+      <button id="btnHome" class="btn">Басты бетке</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальды терезелер -->
+<div id="mWarn" class="modal hidden"><div class="box warn">
+  <h2>Назар аударыңыз!</h2>
+  <p>Сіз тест бетінен шықтыңыз. Жиыстыру саны: <b id="warnCnt">1</b>.</p>
+  <p>Тест жалғасады, бірақ бетті жиыстырғаныңыз үшін бағаңыз <b>1 балға төмендетіледі</b>. Тест аяқталғанша бетті жиыстырмаңыз.</p>
+  <div class="row-end" style="justify-content:flex-end"><button class="btn" id="btnWarnOk">Түсіндім, жалғастыру</button></div>
+</div></div>
+
+<div id="mConfirm" class="modal hidden"><div class="box">
+  <h2>Тестті аяқтау</h2>
+  <p id="confirmTxt"></p>
+  <div class="row-end">
+    <button class="btn ghost" id="btnCancel">Жалғастыру</button>
+    <button class="btn" id="btnConfirm">Аяқтау</button>
+  </div>
+</div></div>
+
+<script>
+/* =====================================================================
+   БАПТАУЛАР
+   SCRIPT_URL — Apps Script веб-қосымшасының сілтемесі (…/exec)
+   ===================================================================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVKXhKExwSQKUBhzm9ITtsiCNBhJy5VvUtcKubsq5f8F4OzoCseQEp0zZjr94Vi0XQJw/exec';
+const TEST_MIN   = 40;      // минут
+const MAX_SCORE  = 20;
+const PENALTY    = 1;       // бетті жиыстырғаны үшін айыппұл (балл)
+const LS_STATE   = 'tjb2_geom7_state';
+const LS_PEND    = 'tjb2_geom7_pending';
+
+/* =====================================================================
+   SVG геометрия көмекшілері
+   ===================================================================== */
+const INK = '#1b1f2a';
+const D2R = Math.PI/180;
+const P = (x,y)=>({x,y});
+const add=(a,b)=>P(a.x+b.x,a.y+b.y), sub=(a,b)=>P(a.x-b.x,a.y-b.y), mul=(a,k)=>P(a.x*k,a.y*k);
+const len=a=>Math.hypot(a.x,a.y), unit=a=>{const l=len(a)||1;return P(a.x/l,a.y/l);};
+const mid=(a,b)=>P((a.x+b.x)/2,(a.y+b.y)/2), lerp=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
+const cen=(...p)=>P(p.reduce((s,q)=>s+q.x,0)/p.length,p.reduce((s,q)=>s+q.y,0)/p.length);
+const dist=(a,b)=>len(sub(a,b));
+const f2=n=>+n.toFixed(2);
+function foot(p,a,b){const ab=sub(b,a);const t=((p.x-a.x)*ab.x+(p.y-a.y)*ab.y)/(ab.x*ab.x+ab.y*ab.y);return lerp(a,b,t);}
+/* A=(0,0), C=(base,0), B жоғарыда; a — A бұрышы, c — C бұрышы */
+function tri(a,c,base){const b=180-a-c;const AB=base*Math.sin(c*D2R)/Math.sin(b*D2R);
+  return {A:P(0,0),C:P(base,0),B:P(AB*Math.cos(a*D2R),-AB*Math.sin(a*D2R))};}
+const SUB1 = '<tspan class="sb" dy="5">1</tspan>';
+
+class Fig{
+  constructor(){this.s=[];this.pts=[];}
+  _p(...a){this.pts.push(...a);}
+  seg(a,b,o={}){this._p(a,b);this.s.push(`<line x1="${f2(a.x)}" y1="${f2(a.y)}" x2="${f2(b.x)}" y2="${f2(b.y)}" stroke="${INK}" stroke-width="${o.w||1.8}"${o.dash?' stroke-dasharray="6 4"':''} stroke-linecap="round"/>`);return this;}
+  poly(arr){this._p(...arr);this.s.push(`<polygon points="${arr.map(p=>f2(p.x)+','+f2(p.y)).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`);return this;}
+  dot(p){this.s.push(`<circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="2.6" fill="${INK}"/>`);return this;}
+  label(p,t,away,d=16){let off;
+    if(away && away.x!==undefined) off=mul(unit(sub(p,away)),d); else off=P(away?away[0]:0,away?away[1]:0);
+    const q=add(p,off);this._p(P(q.x-9,q.y-10),P(q.x+9,q.y+10));
+    this.s.push(`<text class="lb" x="${f2(q.x)}" y="${f2(q.y)}" text-anchor="middle" dominant-baseline="central">${t}</text>`);return this;}
+  txt(q,t){this._p(P(q.x-16,q.y-9),P(q.x+16,q.y+9));
+    this.s.push(`<text class="vl" x="${f2(q.x)}" y="${f2(q.y)}" text-anchor="middle" dominant-baseline="central">${t}</text>`);return this;}
+  ticks(a,b,n=1){const m=mid(a,b),u=unit(sub(b,a)),nr=P(-u.y,u.x);
+    for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*5));const p1=add(c,mul(nr,6)),p2=add(c,mul(nr,-6));
+      this.s.push(`<line x1="${f2(p1.x)}" y1="${f2(p1.y)}" x2="${f2(p2.x)}" y2="${f2(p2.y)}" stroke="${INK}" stroke-width="1.6"/>`);}return this;}
+  arc(V,a,b,n=1,r=22,tick=false){const t1=Math.atan2(a.y-V.y,a.x-V.x);let d=Math.atan2(b.y-V.y,b.x-V.x)-t1;
+    while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;
+    for(let i=0;i<n;i++){const R=r+i*4.5;const s=P(V.x+R*Math.cos(t1),V.y+R*Math.sin(t1)),e=P(V.x+R*Math.cos(t1+d),V.y+R*Math.sin(t1+d));
+      this.s.push(`<path d="M${f2(s.x)} ${f2(s.y)} A${R} ${R} 0 0 ${d>0?1:0} ${f2(e.x)} ${f2(e.y)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`);}
+    if(tick){const tm=t1+d/2;const p1=P(V.x+(r-5)*Math.cos(tm),V.y+(r-5)*Math.sin(tm)),p2=P(V.x+(r+5)*Math.cos(tm),V.y+(r+5)*Math.sin(tm));
+      this.s.push(`<line x1="${f2(p1.x)}" y1="${f2(p1.y)}" x2="${f2(p2.x)}" y2="${f2(p2.y)}" stroke="${INK}" stroke-width="1.4"/>`);}
+    return this;}
+  angText(V,a,b,t,r=40){const bis=unit(add(unit(sub(a,V)),unit(sub(b,V))));return this.txt(add(V,mul(bis,r)),t);}
+  right(V,a,b,s=11){const u=mul(unit(sub(a,V)),s),w=mul(unit(sub(b,V)),s);const p1=add(V,u),p2=add(p1,w),p3=add(V,w);
+    this.s.push(`<polyline points="${f2(p1.x)},${f2(p1.y)} ${f2(p2.x)},${f2(p2.y)} ${f2(p3.x)},${f2(p3.y)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`);return this;}
+  render(maxW=360,pad=8){const xs=this.pts.map(p=>p.x),ys=this.pts.map(p=>p.y);
+    const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
+    return `<svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="${f2(x0)} ${f2(y0)} ${f2(w)} ${f2(h)}" style="max-width:${Math.round(Math.min(maxW,w*1.2))}px">${this.s.join('')}</svg>`;}
+}
+
+/* ---------- Суреттер ---------- */
+function fig1(v){ // үшбұрыш түрі (бұрыштары бойынша)
+  const ang=v===1?[30,110,40]:[50,60,70];
+  const {A,B,C}=v===1?tri(30,40,280):tri(50,70,230); const G=cen(A,B,C); const f=new Fig();
+  f.poly([A,B,C]).label(A,'A',G).label(B,'B',G).label(C,'C',G);
+  f.arc(A,C,B,1,24).angText(A,C,B,ang[0]+'°',v===1?62:48);
+  f.arc(B,A,C,1,18).angText(B,A,C,ang[1]+'°',40);
+  f.arc(C,A,B,1,24).angText(C,A,B,ang[2]+'°',v===1?56:46);
+  return f.render(380);
+}
+function fig2(v){ // медиана, биссектриса, биіктік
+  const {A,B,C}=tri(62,52,290); const G=cen(A,B,C); const f=new Fig();
+  const AB=dist(A,B),BC=dist(B,C),CA=dist(C,A);
+  f.poly([A,B,C]).label(A,'A',G).label(B,'B',G).label(C,'C',G);
+  let D,E,F;
+  if(v===1){
+    D=mid(B,C); E=lerp(A,C,AB/(AB+BC)); F=foot(C,A,B);
+    f.seg(A,D).ticks(B,D,1).ticks(D,C,1);
+    f.seg(B,E).arc(B,A,E,1,30,true).arc(B,E,C,1,30,true);
+    f.seg(C,F).right(F,A,C);
+  }else{
+    D=foot(A,B,C); E=mid(A,C); F=lerp(A,B,CA/(CA+BC));
+    f.seg(A,D).right(D,C,A);
+    f.seg(B,E).ticks(A,E,2).ticks(E,C,2);
+    f.seg(C,F).arc(C,A,F,1,34,true).arc(C,F,B,1,34,true);
+  }
+  f.dot(D).dot(E).dot(F).label(D,'D',G).label(E,'E',G).label(F,'F',G);
+  return f.render(400);
+}
+function fig4(kind){ // үшбұрыштар теңдігі белгілері
+  const t=tri(58,47,170); const mir=p=>P(410-p.x,p.y);
+  const T=[t,{A:mir(t.A),B:mir(t.B),C:mir(t.C)}]; const f=new Fig();
+  T.forEach((q,i)=>{const {A,B,C}=q;const G=cen(A,B,C);const s=i?SUB1:'';
+    f.poly([A,B,C]).label(A,'A'+s,G).label(B,'B'+s,G).label(C,'C'+s,G);
+    if(kind==='SAS'){f.ticks(A,B,1).ticks(A,C,2).arc(A,C,B,1,22);}
+    if(kind==='ASA'){f.ticks(A,C,1).arc(A,C,B,1,22).arc(C,A,B,2,20);}
+    if(kind==='SSS'){f.ticks(A,B,1).ticks(B,C,2).ticks(A,C,3);}
+    if(kind==='SAS_B'){f.ticks(B,A,1).ticks(B,C,2).arc(B,A,C,1,20);}
+  });
+  return f.render(420);
+}
+function fig5(v){ // кесінділер O нүктесінде қиылысады
+  const O=P(0,0),A=P(-140,-62),C=P(140,62),B=P(-118,82),D=P(118,-82); const f=new Fig();
+  f.seg(A,C).seg(B,D).seg(A,B).seg(C,D).dot(O);
+  f.label(A,'A',O).label(B,'B',O).label(C,'C',O).label(D,'D',O).label(O,'O',[0,22]);
+  if(v===1){f.ticks(A,O,1).ticks(O,C,1).ticks(B,O,2).ticks(O,D,2).arc(O,A,B,1,18).arc(O,C,D,1,18);
+    f.txt(add(mid(A,B),P(-34,0)),'7 см');}
+  else{f.ticks(A,O,1).ticks(O,C,1).arc(A,O,B,1,26).arc(C,O,D,1,26);
+    f.txt(add(mid(A,B),P(-34,0)),'9 см');}
+  f.txt(add(mid(C,D),P(22,0)),'?');
+  return f.render(380);
+}
+function fig6(v){ // теңбүйірлі үшбұрыш, сыртқы бұрыш
+  const a=v===1?68:54; const {A,B,C}=tri(a,a,200); const G=cen(A,B,C); const f=new Fig();
+  f.poly([A,B,C]).label(A,'A',G).label(B,'B',G).label(C,'C',G).ticks(A,B,1).ticks(B,C,1);
+  if(v===1){const K=add(C,P(80,0)); f.seg(C,K).label(K,'K',[0,16]);
+    f.arc(C,K,B,1,22).angText(C,K,B,'112°',44).arc(A,C,B,1,24).angText(A,C,B,'?',42);}
+  else{const K=add(A,P(-80,0)); f.seg(K,A).label(K,'K',[0,16]);
+    f.arc(A,B,K,1,22).angText(A,B,K,'126°',44).arc(C,B,A,1,24).angText(C,B,A,'?',42);}
+  return f.render(380);
+}
+function fig7(v){ // теңбүйірлі үшбұрыштың табанына жүргізілген медиана
+  const a=v===1?58:52; const {A,B,C}=tri(a,a,230); const G=cen(A,B,C); const D=mid(A,C); const f=new Fig();
+  f.poly([A,B,C]).seg(B,D).dot(D).label(A,'A',G).label(B,'B',G).label(C,'C',G).label(D,'D',[0,17]);
+  f.ticks(A,B,1).ticks(B,C,1).ticks(A,D,2).ticks(D,C,2);
+  return f.render(340);
+}
+function fig8(v){ // теңқабырғалы үшбұрыш
+  const {A,B,C}=tri(60,60,210); const G=cen(A,B,C); const D=mid(A,C); const f=new Fig();
+  f.poly([A,B,C]).seg(B,D).dot(D).label(A,'A',G).label(B,'B',G).label(C,'C',G).label(D,'D',[0,17]);
+  f.ticks(A,B,1).ticks(B,C,1);
+  if(v===1) f.arc(B,A,D,1,30,true).arc(B,D,C,1,30,true); else f.right(D,C,B);
+  return f.render(300);
+}
+function fig10(v){ // дәлелдеу
+  const {A,B,C}=tri(55,55,230); const G=cen(A,B,C); const D=mid(A,C); const f=new Fig();
+  f.poly([A,B,C]).seg(B,D).dot(D).label(A,'A',G).label(B,'B',G).label(C,'C',G).label(D,'D',[0,17]);
+  f.ticks(A,B,1).ticks(B,C,1);
+  if(v===1) f.arc(B,A,D,1,30,true).arc(B,D,C,1,30,true); else f.ticks(A,D,2).ticks(D,C,2);
+  return f.render(320);
+}
+
+/* =====================================================================
+   ТАПСЫРМАЛАР
+   type: mcq — бір жауапты таңдау; sel — тізімнен таңдау; num — сандық жауап
+   group:true — балл = floor(дұрыс саны × балл / бөлік саны)
+   ===================================================================== */
+const SIGNS=['I белгісі (екі қабырғасы және олардың арасындағы бұрышы бойынша)',
+             'II белгісі (қабырғасы және оған іргелес екі бұрышы бойынша)',
+             'III белгісі (үш қабырғасы бойынша)'];
+const BY_ANG=['Сүйірбұрышты','Тікбұрышты','Доғалбұрышты'];
+const BY_SIDE=['Әртүрлі қабырғалы','Теңбүйірлі','Теңқабырғалы'];
+const SEGN=['медиана','биссектриса','биіктік'];
+const HEIGHTS=['Үшбұрыштың ішінде','Үшбұрыштың сыртында','Үшбұрыштың қабырғаларымен (катеттерімен) беттеседі'];
+const ANGS=['∠A','∠B','∠C'];
+const SIGNS_SHORT=['I белгісі','II белгісі','III белгісі'];
+
+const VARIANTS={
+1:[
+ {pts:2,title:'Үшбұрыш және оның түрлері',parts:[
+   {fig:()=>fig1(1),q:'Суреттегі ABC үшбұрышы бұрыштарына қарай қандай үшбұрыш?',type:'mcq',opts:BY_ANG,ans:2},
+   {q:'Қабырғалары 7 см, 7 см және 10 см болатын үшбұрыш қабырғаларына қарай қандай үшбұрыш?',type:'mcq',opts:BY_SIDE,ans:1}]},
+ {pts:2,group:true,title:'Үшбұрыштың медианасы, биссектрисасы, биіктігі',
+  text:'ABC үшбұрышында AD, BE және CF кесінділері жүргізілген. Суреттегі белгілер бойынша әр кесіндінің атауын таңдаңыз.',fig:()=>fig2(1),parts:[
+   {q:'AD — {sel}',type:'sel',opts:SEGN,ans:0},
+   {q:'BE — {sel}',type:'sel',opts:SEGN,ans:1},
+   {q:'CF — {sel}',type:'sel',opts:SEGN,ans:2}]},
+ {pts:1,title:'Үшбұрыштың биіктіктерінің орналасуы',parts:[
+   {q:'Доғалбұрышты үшбұрыштың сүйір бұрыштарының төбелерінен жүргізілген екі биіктігі қайда орналасады?',type:'mcq',opts:HEIGHTS,ans:1}]},
+ {pts:2,title:'Үшбұрыштар теңдігінің белгілері',
+  text:'Суреттегі белгілерді пайдаланып, △ABC = △A₁B₁C₁ теңдігі үшбұрыштар теңдігінің қай белгісі бойынша орындалатынын анықтаңыз.',parts:[
+   {fig:()=>fig4('SAS'),q:'Бірінші жұп үшбұрыш:',type:'mcq',opts:SIGNS,ans:0},
+   {fig:()=>fig4('ASA'),q:'Екінші жұп үшбұрыш:',type:'mcq',opts:SIGNS,ans:1}]},
+ {pts:2,title:'Үшбұрыштар теңдігінің белгілерін есептерде қолдану',
+  text:'AC және BD кесінділері O нүктесінде қиылысады, AO = OC, BO = OD, AB = 7 см.',fig:()=>fig5(1),parts:[
+   {q:'△AOB = △COD теңдігі үшбұрыштар теңдігінің қай белгісі бойынша орындалады?',type:'mcq',opts:SIGNS,ans:0},
+   {q:'CD кесіндісінің ұзындығын табыңыз (см).',type:'num',ans:7}]},
+ {pts:2,title:'Теңбүйірлі үшбұрыш және оның қасиеттері',parts:[
+   {fig:()=>fig6(1),q:'ABC — теңбүйірлі үшбұрыш, AB = BC. C төбесіндегі сыртқы бұрыш ∠BCK = 112°. A бұрышын табыңыз (градуспен).',type:'num',ans:68},
+   {q:'Теңбүйірлі үшбұрыштың периметрі 40 см, табаны 12 см. Бүйір қабырғасын табыңыз (см).',type:'num',ans:14}]},
+ {pts:2,title:'Теңбүйірлі үшбұрыштың қасиеттерін есептерде қолдану',
+  text:'ABC теңбүйірлі үшбұрышының (AB = BC) табанына BD медианасы жүргізілген, ∠ABC = 64°.',fig:()=>fig7(1),parts:[
+   {q:'∠ABD бұрышын табыңыз (градуспен).',type:'num',ans:32},
+   {q:'∠BDC бұрышын табыңыз (градуспен).',type:'num',ans:90}]},
+ {pts:2,title:'Теңқабырғалы үшбұрыш және оның қасиеттері',parts:[
+   {q:'Теңқабырғалы үшбұрыштың периметрі 27 см. Оның қабырғасын табыңыз (см).',type:'num',ans:9},
+   {fig:()=>fig8(1),q:'ABC — теңқабырғалы үшбұрыш, BD — B бұрышының биссектрисасы, AC = 12 см. AD кесіндісін табыңыз (см).',type:'num',ans:6}]},
+ {pts:2,title:'Үшбұрыштың қабырғалары мен бұрыштары арасындағы қатыстар',
+  text:'ABC үшбұрышында AB = 5 см, BC = 8 см, AC = 6 см.',parts:[
+   {q:'Үшбұрыштың ең үлкен бұрышын көрсетіңіз.',type:'mcq',opts:ANGS,ans:0},
+   {q:'Үшбұрыштың ең кіші бұрышын көрсетіңіз.',type:'mcq',opts:ANGS,ans:2}]},
+ {pts:3,title:'Дәлелдеуге берілген есеп',
+  text:'ABC үшбұрышында AB = BC, BD — B бұрышының биссектрисасы. △ABD = △CBD екенін дәлелдеңіз. Дәлелдеудегі бос орындарды толтырыңыз.',
+  fig:()=>fig10(1),proof:'1) AB = CB — шарт бойынша.',parts:[
+   {q:'2) ∠ABD = ∠CBD, себебі {sel}.',type:'sel',opts:['BD — биссектриса','BD — медиана','BD — биіктік'],ans:0},
+   {q:'3) BD — екі үшбұрышқа {sel}.',type:'sel',opts:['ортақ қабырға','ортақ бұрыш','табан'],ans:0},
+   {q:'4) Демек, △ABD = △CBD — үшбұрыштар теңдігінің {sel} бойынша.',type:'sel',opts:SIGNS_SHORT,ans:0}]}
+],
+2:[
+ {pts:2,title:'Үшбұрыш және оның түрлері',parts:[
+   {fig:()=>fig1(2),q:'Суреттегі ABC үшбұрышы бұрыштарына қарай қандай үшбұрыш?',type:'mcq',opts:BY_ANG,ans:0},
+   {q:'Қабырғалары 6 см, 8 см және 9 см болатын үшбұрыш қабырғаларына қарай қандай үшбұрыш?',type:'mcq',opts:BY_SIDE,ans:0}]},
+ {pts:2,group:true,title:'Үшбұрыштың медианасы, биссектрисасы, биіктігі',
+  text:'ABC үшбұрышында AD, BE және CF кесінділері жүргізілген. Суреттегі белгілер бойынша әр кесіндінің атауын таңдаңыз.',fig:()=>fig2(2),parts:[
+   {q:'AD — {sel}',type:'sel',opts:SEGN,ans:2},
+   {q:'BE — {sel}',type:'sel',opts:SEGN,ans:0},
+   {q:'CF — {sel}',type:'sel',opts:SEGN,ans:1}]},
+ {pts:1,title:'Үшбұрыштың биіктіктерінің орналасуы',parts:[
+   {q:'Тікбұрышты үшбұрыштың сүйір бұрыштарының төбелерінен жүргізілген екі биіктігі қайда орналасады?',type:'mcq',opts:HEIGHTS,ans:2}]},
+ {pts:2,title:'Үшбұрыштар теңдігінің белгілері',
+  text:'Суреттегі белгілерді пайдаланып, △ABC = △A₁B₁C₁ теңдігі үшбұрыштар теңдігінің қай белгісі бойынша орындалатынын анықтаңыз.',parts:[
+   {fig:()=>fig4('SSS'),q:'Бірінші жұп үшбұрыш:',type:'mcq',opts:SIGNS,ans:2},
+   {fig:()=>fig4('SAS_B'),q:'Екінші жұп үшбұрыш:',type:'mcq',opts:SIGNS,ans:0}]},
+ {pts:2,title:'Үшбұрыштар теңдігінің белгілерін есептерде қолдану',
+  text:'AC және BD кесінділері O нүктесінде қиылысады, AO = OC, ∠OAB = ∠OCD, AB = 9 см.',fig:()=>fig5(2),parts:[
+   {q:'△AOB = △COD теңдігі үшбұрыштар теңдігінің қай белгісі бойынша орындалады?',type:'mcq',opts:SIGNS,ans:1},
+   {q:'CD кесіндісінің ұзындығын табыңыз (см).',type:'num',ans:9}]},
+ {pts:2,title:'Теңбүйірлі үшбұрыш және оның қасиеттері',parts:[
+   {fig:()=>fig6(2),q:'ABC — теңбүйірлі үшбұрыш, AB = BC. A төбесіндегі сыртқы бұрыш ∠BAK = 126°. C бұрышын табыңыз (градуспен).',type:'num',ans:54},
+   {q:'Теңбүйірлі үшбұрыштың периметрі 36 см, бүйір қабырғасы 13 см. Табанын табыңыз (см).',type:'num',ans:10}]},
+ {pts:2,title:'Теңбүйірлі үшбұрыштың қасиеттерін есептерде қолдану',
+  text:'ABC теңбүйірлі үшбұрышының (AB = BC) табанына BD медианасы жүргізілген, AC = 18 см, ∠ABD = 38°.',fig:()=>fig7(2),parts:[
+   {q:'∠ABC бұрышын табыңыз (градуспен).',type:'num',ans:76},
+   {q:'AD кесіндісін табыңыз (см).',type:'num',ans:9}]},
+ {pts:2,title:'Теңқабырғалы үшбұрыш және оның қасиеттері',parts:[
+   {q:'Теңқабырғалы үшбұрыштың қабырғасы 11 см. Оның периметрін табыңыз (см).',type:'num',ans:33},
+   {fig:()=>fig8(2),q:'ABC — теңқабырғалы үшбұрыш, BD — биіктік, AB = 14 см. DC кесіндісін табыңыз (см).',type:'num',ans:7}]},
+ {pts:2,title:'Үшбұрыштың қабырғалары мен бұрыштары арасындағы қатыстар',
+  text:'ABC үшбұрышында AB = 9 см, BC = 7 см, AC = 4 см.',parts:[
+   {q:'Үшбұрыштың ең үлкен бұрышын көрсетіңіз.',type:'mcq',opts:ANGS,ans:2},
+   {q:'Үшбұрыштың ең кіші бұрышын көрсетіңіз.',type:'mcq',opts:ANGS,ans:1}]},
+ {pts:3,title:'Дәлелдеуге берілген есеп',
+  text:'ABC үшбұрышында AB = BC, D нүктесі — AC қабырғасының ортасы. △ABD = △CBD екенін дәлелдеңіз. Дәлелдеудегі бос орындарды толтырыңыз.',
+  fig:()=>fig10(2),proof:'1) AB = CB — шарт бойынша.',parts:[
+   {q:'2) AD = CD, себебі {sel}.',type:'sel',opts:['D — AC қабырғасының ортасы','BD — биссектриса','BD — биіктік'],ans:0},
+   {q:'3) BD — екі үшбұрышқа {sel}.',type:'sel',opts:['ортақ қабырға','ортақ бұрыш','табан'],ans:0},
+   {q:'4) Демек, △ABD = △CBD — үшбұрыштар теңдігінің {sel} бойынша.',type:'sel',opts:SIGNS_SHORT,ans:2}]}
+]};
+const PL=['а)','ә)','б)','в)'];
+
+/* =====================================================================
+   КҮЙ (state) және көмекші функциялар
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+let state=null, timerId=null, pickedVar=null;
+const save=()=>{try{localStorage.setItem(LS_STATE,JSON.stringify(state));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS_STATE));}catch(e){return null;}};
+const key=(i,j)=>`t${i}p${j}`;
+function show(id){['scrStart','scrRules','scrTest','scrResult'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parseNum(s){
+  if(s==null) return NaN;
+  s=String(s).replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/°|см|cm|градус/gi,'').replace(/\s+/g,'');
+  if(!s) return NaN;
+  if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){const [a,b]=s.split('/').map(Number);return b===0?NaN:a/b;}
+  if(/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  return NaN;
+}
+function isAnswered(p,v){return p.type==='num'?(v!=null&&String(v).trim()!==''):(v!=null&&v!=='');}
+function isCorrect(p,v){
+  if(!isAnswered(p,v)) return false;
+  if(p.type==='num'){const x=parseNum(v);return isFinite(x)&&Math.abs(x-p.ans)<1e-6;}
+  return Number(v)===p.ans;
+}
+function fmtTime(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+
+/* =====================================================================
+   1. Бастапқы терезе
+   ===================================================================== */
+function validateStart(){
+  const name=$('inName').value.trim();
+  const ok=name.length>=3 && /[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(name) && $('inClass').value && pickedVar;
+  $('btnNext').disabled=!ok;
+}
+$('inName').addEventListener('input',validateStart);
+$('inClass').addEventListener('change',validateStart);
+document.querySelectorAll('#varSeg button').forEach(b=>b.addEventListener('click',()=>{
+  pickedVar=Number(b.dataset.v);
+  document.querySelectorAll('#varSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  validateStart();
+}));
+$('btnNext').addEventListener('click',()=>{
+  $('rulesWho').textContent=`${$('inName').value.trim()} · ${$('inClass').value} · ${pickedVar}-нұсқа`;
+  show('scrRules');
+});
+$('btnBack').addEventListener('click',()=>show('scrStart'));
+$('btnStart').addEventListener('click',()=>{
+  state={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    name:$('inName').value.trim().replace(/\s+/g,' '),klass:$('inClass').value,variant:pickedVar,
+    start:Date.now(),answers:{},blur:0,status:'active'};
+  save(); startTest();
+});
+
+/* =====================================================================
+   2. Тест
+   ===================================================================== */
+function renderTasks(){
+  const tasks=VARIANTS[state.variant]; let h='';
+  tasks.forEach((t,i)=>{
+    h+=`<section class="task"><div class="task-h"><h3>${i+1}-тапсырма</h3><span class="pts">${t.pts} балл</span></div>`;
+    h+=`<p style="color:var(--muted);font-size:15px;margin-top:0">${esc(t.title)}</p>`;
+    if(t.text) h+=`<p>${esc(t.text)}</p>`;
+    if(t.fig) h+=`<div class="figbox">${t.fig()}</div>`;
+    if(t.proof) h+=`<p>${esc(t.proof)}</p>`;
+    t.parts.forEach((p,j)=>{
+      const k=key(i,j), v=state.answers[k];
+      const pl=(t.parts.length>1 && p.type!=='sel')?`<b class="pl">${PL[j]}</b>`:'';
+      h+=`<div class="part">`;
+      if(p.fig) h+=`<div class="figbox">${p.fig()}</div>`;
+      if(p.type==='sel'){
+        const sel=`<select class="inl" data-k="${k}"><option value="">— таңдаңыз —</option>${p.opts.map((o,n)=>`<option value="${n}"${String(v)===String(n)?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+        const [a,b]=p.q.split('{sel}');
+        h+=`<div class="q">${esc(a)}${sel}${esc(b||'')}</div>`;
+      }else{
+        h+=`<div class="q">${pl}${esc(p.q)}</div>`;
+        if(p.type==='mcq'){
+          h+=`<div class="opts">${p.opts.map((o,n)=>`<label class="opt${String(v)===String(n)?' sel':''}"><input type="radio" name="${k}" value="${n}" data-k="${k}"${String(v)===String(n)?' checked':''}><span>${esc(o)}</span></label>`).join('')}</div>`;
+        }else{
+          h+=`<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Жауабын енгізіңіз" data-k="${k}" value="${esc(v||'')}">
+              <div class="keys"><button type="button" data-ins="-" data-for="${k}" title="Минус">−</button><button type="button" data-ins="/" data-for="${k}" title="Бөлшек сызығы">/</button><span class="hint">минус · бөлшек</span></div></div>`;
+        }
+      }
+      h+=`</div>`;
+    });
+    h+=`</section>`;
+  });
+  $('tasks').innerHTML=h;
+
+  $('tasks').querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
+    state.answers[r.dataset.k]=r.value; save();
+    r.closest('.opts').querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.contains(r)));
+    updProg();
+  }));
+  $('tasks').querySelectorAll('select.inl').forEach(s=>s.addEventListener('change',()=>{state.answers[s.dataset.k]=s.value;save();updProg();}));
+  $('tasks').querySelectorAll('.numrow input').forEach(inp=>inp.addEventListener('input',()=>{state.answers[inp.dataset.k]=inp.value;save();updProg();}));
+  $('tasks').querySelectorAll('.keys button').forEach(btn=>{
+    btn.addEventListener('pointerdown',e=>e.preventDefault()); // клавиатура жабылмасын
+    btn.addEventListener('click',()=>{
+      const inp=$('tasks').querySelector(`.numrow input[data-k="${btn.dataset.for}"]`);
+      const ch=btn.dataset.ins;
+      let s=inp.selectionStart, e=inp.selectionEnd;
+      if(s==null||document.activeElement!==inp){s=e=inp.value.length;}
+      inp.value=inp.value.slice(0,s)+ch+inp.value.slice(e);
+      inp.focus(); try{inp.setSelectionRange(s+1,s+1);}catch(_){}
+      inp.dispatchEvent(new Event('input'));
+    });
+  });
+}
+function counts(){
+  const tasks=VARIANTS[state.variant]; let tot=0,done=0;
+  tasks.forEach((t,i)=>t.parts.forEach((p,j)=>{tot++; if(isAnswered(p,state.answers[key(i,j)])) done++;}));
+  return {tot,done};
+}
+function updProg(){const c=counts();$('prog').textContent=`Жауап: ${c.done}/${c.tot}`;}
+function tick(){
+  const left=state.start+TEST_MIN*60000-Date.now();
+  $('timer').textContent=fmtTime(left);
+  $('timer').classList.toggle('low',left<5*60000);
+  if(left<=0) finish('Уақыт бітті');
+}
+function startTest(){
+  $('barWho').textContent=`${state.name} · ${state.klass} · ${state.variant}-нұсқа`;
+  renderTasks(); updProg(); show('scrTest');
+  clearInterval(timerId); tick(); timerId=setInterval(tick,1000);
+}
+
+/* Бетті жиыстыруды бақылау */
+document.addEventListener('visibilitychange',()=>{
+  if(!state||state.status!=='active') return;
+  if(document.hidden){state.blur++;save();}
+  else{$('warnCnt').textContent=state.blur;$('mWarn').classList.remove('hidden');}
+});
+$('btnWarnOk').addEventListener('click',()=>$('mWarn').classList.add('hidden'));
+
+/* Аяқтау */
+$('btnFinish').addEventListener('click',()=>{
+  const c=counts(); const left=c.tot-c.done;
+  $('confirmTxt').textContent=left>0?`Сіз ${c.tot} сұрақтың ${left}-іне жауап бермедіңіз. Тестті аяқтауға сенімдісіз бе?`:'Барлық сұраққа жауап бердіңіз. Тестті аяқтауға сенімдісіз бе?';
+  $('mConfirm').classList.remove('hidden');
+});
+$('btnCancel').addEventListener('click',()=>$('mConfirm').classList.add('hidden'));
+$('btnConfirm').addEventListener('click',()=>{$('mConfirm').classList.add('hidden');finish('Оқушы аяқтады');});
+
+function grade(){
+  const tasks=VARIANTS[state.variant]; let raw=0; const per=[]; const ansList=[];
+  tasks.forEach((t,i)=>{
+    let c=0;
+    t.parts.forEach((p,j)=>{
+      const v=state.answers[key(i,j)]; const ok=isCorrect(p,v); if(ok) c++;
+      let shown='—';
+      if(isAnswered(p,v)) shown=p.type==='num'?String(v).trim():p.opts[Number(v)];
+      ansList.push(`${i+1}${t.parts.length>1?PL[j].replace(')',''):''} ${ok?'✓':'✗'} ${shown}`);
+    });
+    const got=t.group?Math.floor(c*t.pts/t.parts.length):c;
+    raw+=got; per.push(got);
+  });
+  const pen=state.blur>0?PENALTY:0;
+  return {raw,pen,score:Math.max(0,raw-pen),per,ansList};
+}
+function finish(reason){
+  if(!state||state.status!=='active') return;
+  clearInterval(timerId);
+  $('mWarn').classList.add('hidden'); $('mConfirm').classList.add('hidden');
+  const g=grade(); const dur=Math.min(Date.now()-state.start,TEST_MIN*60000);
+  state.status='done'; state.result={...g,reason,dur}; save();
+  const tasks=VARIANTS[state.variant];
+  const payload={id:state.id,name:state.name,klass:state.klass,variant:state.variant,
+    score:g.score,max:MAX_SCORE,raw:g.raw,penalty:g.pen,blur:state.blur,
+    duration:fmtTime(dur),reason,
+    details:g.per.map((p,i)=>`${i+1}) ${p}/${tasks[i].pts}`).join('; '),
+    answers:g.ansList.join(' | ')};
+  try{localStorage.setItem(LS_PEND,JSON.stringify(payload));}catch(e){}
+  showResult(); sendPending();
+}
+
+/* =====================================================================
+   3. Нәтиже және жіберу
+   ===================================================================== */
+function showResult(){
+  const r=state.result, tasks=VARIANTS[state.variant];
+  $('resWho').textContent=`${state.name} · ${state.klass} · ${state.variant}-нұсқа · ${r.reason}`;
+  $('resScore').textContent=`${r.score} / ${MAX_SCORE}`;
+  $('resPen').innerHTML=state.blur>0
+    ?`<span style="color:var(--bad)">Бетті жиыстыру: ${state.blur} рет — айыппұл −${r.pen} балл (бастапқы балл: ${r.raw})</span>`
+    :`<span style="color:var(--muted)">Бетті жиыстыру тіркелмеді</span>`;
+  $('resTable').innerHTML=`<tr><th>№</th>${tasks.map((t,i)=>`<th>${i+1}</th>`).join('')}</tr>`+
+    `<tr><td>Балл</td>${r.per.map((p,i)=>`<td>${p}/${tasks[i].pts}</td>`).join('')}</tr>`;
+  show('scrResult');
+}
+function setStatus(txt,cls){const s=$('sendStatus');s.textContent=txt;s.className='status '+(cls||'');}
+async function sendPending(){
+  let p=null; try{p=JSON.parse(localStorage.getItem(LS_PEND));}catch(e){}
+  if(!p) return;
+  if(!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){
+    setStatus('Apps Script сілтемесі көрсетілмеген — нәтиже кестеге жіберілмеді. Мұғалімге хабарлаңыз.','bad');
+    $('btnResend').classList.add('hidden'); return;
+  }
+  setStatus('Нәтиже жіберілуде…');
+  try{
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+    localStorage.removeItem(LS_PEND);
+    setStatus('✓ Нәтиже мұғалімге жіберілді','ok'); $('btnResend').classList.add('hidden');
+  }catch(e){
+    setStatus('Нәтиже жіберілмеді. Интернетті тексеріп, «Қайта жіберу» батырмасын басыңыз.','bad');
+    $('btnResend').classList.remove('hidden');
+  }
+}
+$('btnResend').addEventListener('click',sendPending);
+$('btnHome').addEventListener('click',()=>{
+  state=null; try{localStorage.removeItem(LS_STATE);}catch(e){}
+  $('inName').value=''; $('inClass').value=''; pickedVar=null;
+  document.querySelectorAll('#varSeg button').forEach(x=>x.classList.remove('on'));
+  validateStart(); show('scrStart');
+});
+
+/* =====================================================================
+   Бет жүктелгенде: үзілген тестті жалғастыру
+   ===================================================================== */
+(function init(){
+  state=load();
+  if(state&&state.status==='active'&&VARIANTS[state.variant]){
+    if(Date.now()>=state.start+TEST_MIN*60000) finish('Уақыт бітті');
+    else startTest();
+  }else if(state&&state.status==='done'&&state.result){
+    showResult(); sendPending();
+  }else{
+    state=null; sendPending();
+  }
+})();
+</script>
+</body>
+</html>
